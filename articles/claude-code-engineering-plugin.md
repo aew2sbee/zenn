@@ -78,6 +78,55 @@ claude plugin install engineering@knowledge-work-plugins
 ただし、`/debug` と `/code-review` は Claude Code に標準で入っている別のコマンドです。間違えないように、`/engineering:` から書くのがおすすめです。
 :::
 
+### 出力の保存先
+
+結果は、基本的にチャットに表示されます。10 個のスキルのどれにも、保存先やファイル名の指定はありません。
+ファイルの作成を許可して、1 回ずつ試した結果です。
+
+| 依頼 | 作られたファイル |
+|---|---|
+| `architecture`（保存先を書かない） | なし |
+| `deploy-checklist`（保存先を書かない） | なし |
+| `documentation` で「README を書いて」 | `README.md` |
+| `architecture` で「`docs/adr/0001-daily-sales.md` に保存して」 | 指定したファイル |
+
+ファイルに残したいときは、依頼に保存先を書きます。
+
+```text
+/engineering:architecture 〜を決めたいです。docs/adr/0001-daily-sales.md に保存してください
+```
+
+保存先の決まりはないので、たとえば次のように分けると探しやすくなります。
+
+```text
+docs/
+├── adr/              # architecture
+│   └── 0001-daily-sales.md
+├── design/           # system-design
+├── test-plans/       # testing-strategy
+├── deploy/           # deploy-checklist
+│   └── v1.1.0.md
+├── postmortems/      # incident-response（障害の振り返り）
+│   └── 2026-12-29-payment-503.md
+├── runbooks/         # documentation（運用手順書）
+└── tech-debt.md      # tech-debt
+```
+
+最初からすべてを用意する必要はありません。後から読み返すことが多い `docs/adr/` だけで始めれば十分です。
+`code-review`、`debug`、`standup` の結果はその場で使うものなので、PR やチャットに貼るほうが向いています。
+
+毎回書くのが手間なら、`CLAUDE.md` に保存先を書いておく方法もあります。
+
+```md:CLAUDE.md
+## ドキュメントの保存先
+- ADR: `docs/adr/<4桁の連番>-<内容>.md`
+- デプロイのチェックリスト: `docs/deploy/<バージョン>.md`
+- 障害の振り返り: `docs/postmortems/<日付>-<内容>.md`
+```
+
+この設定で 1 回ずつ試すと、ADR とデプロイのチェックリストは、依頼に保存先を書かなくても保存されました。
+一方、障害の振り返りはチャットに表示されただけでした。確実に残したいときは、依頼にも「保存してください」と書きます。
+
 ## 🌱 実際に使ってみる
 
 題材は、注文を日付ごとに合計する小さな関数です。
