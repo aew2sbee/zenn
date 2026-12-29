@@ -16,7 +16,7 @@ Anthropic は公式のスキルを GitHub で公開しています。ただ、�
 https://github.com/anthropics/skills
 
 :::message
-この記事の内容は、2026 年 9 月 28 日時点のリポジトリ（コミット `8a1541c`）をもとにしています。
+この記事の内容は、2026 年 12 月 29 日時点のリポジトリ（コミット `719bc4d`）をもとにしています。
 スキルは追加・変更されることがあるため、最新の情報はリポジトリを確認してください。
 :::
 
@@ -49,8 +49,8 @@ https://github.com/anthropics/skills
 pdf/
 ├── SKILL.md      # 指示とメタデータ（必須）
 ├── LICENSE.txt   # ライセンス
-├── reference.md  # 参考資料
-├── forms.md      # PDF フォーム入力の手順
+├── REFERENCE.md  # 参考資料
+├── FORMS.md      # PDF フォーム入力の手順
 └── scripts/      # 補助スクリプト
 ```
 
@@ -93,6 +93,13 @@ Claude.ai に組み込まれている機能とは動作が異なる場合があ�
 ### Claude Code の場合
 
 Claude Code では、スキルのフォルダを決まった場所に置くだけで、自動で読み込まれます。
+
+:::message
+次のスキルは、自分で置かなくても使える場合があります。先に `/skills` を実行して、一覧にあるか確認してください。
+
+- `pdf` や `xlsx` など: Claude.ai のアカウントでログインしていると、自動で同期されます（Claude Code v2.1.273 以降）。API キーだけで使っている場合や、Amazon Bedrock などを経由している場合は同期されません。
+- `claude-api`: Claude Code に最初から入っています。
+:::
 
 | 置き場所 | パス | 使える範囲 |
 |---|---|---|
@@ -141,8 +148,9 @@ cp -r skills/skills/pdf ~/.claude/skills/
 ```
 
 :::message
-`docx` / `xlsx` / `pptx` / `pdf` の 4 つは、ソースは公開されていますが、オープンソースではありません。コードは読めますが、再配布や改変は自由ではないため、コピーしてリポジトリで共有する前に各フォルダの `LICENSE.txt` を確認してください。
-それ以外の多くのスキルは、改変や再配布が認められている Apache 2.0 で公開されています。
+多くのスキルは、改変や再配布が認められている Apache 2.0 で公開されています。
+`docx` / `xlsx` / `pptx` / `pdf` の 4 つは、以前は改変や再配布が制限されていましたが、2026 年 11 月に Apache 2.0 へ変わりました。それより前にコピーしたものを使っている場合は、最新版をコピーし直してください。
+再配布するときはライセンスの条件があるため、リポジトリで共有する前に各フォルダの `LICENSE.txt` を確認してください。
 :::
 
 https://code.claude.com/docs/en/skills
@@ -150,16 +158,17 @@ https://code.claude.com/docs/en/skills
 ### Claude.ai の場合
 
 Claude.ai では、設定でコード実行を有効にすると、Word・Excel・PowerPoint・PDF の公式スキル（`docx` / `xlsx` / `pptx` / `pdf`）が自動で使われます。
-それ以外のスキルは、自作スキルと同じようにアップロードして使います。対象プランや設定の手順は、公式ヘルプを参照してください。
+それ以外のスキルは、設定のスキル一覧にサンプルとして表示されていれば、オンにするだけで使えます。一覧にないものは、自作スキルと同じようにアップロードします。
+対象プランや設定の手順は、公式ヘルプを参照してください。
 
-https://support.claude.com/en/articles/12512180-using-skills-in-claude
+https://support.claude.com/en/articles/12512180-use-skills-in-claude
 
 ### Claude API の場合
 
 API では、`docx` / `xlsx` / `pptx` / `pdf` の 4 つを公式スキルとして使えます。
 それ以外のスキルは、自作スキルとしてアップロードして使います。どちらの場合も、リクエストでコード実行ツールを指定する必要があります。
 
-https://platform.claude.com/docs/en/api/skills-guide
+https://platform.claude.com/docs/en/build-with-claude/skills-guide
 
 ## 🌱 用途別のスキル紹介
 
@@ -215,7 +224,7 @@ PDF の読み取り・結合・分割・回転・透かしの追加・フォー�
 
 Claude API や Anthropic SDK を使ったアプリ開発を支援します。
 最新のモデル ID や料金、ストリーミング、ツール利用、プロンプトキャッシュなどの情報がまとまっています。
-資料は、Python・TypeScript・Go・Java など 7 言語と curl 向けに用意されています。
+資料は、Python・TypeScript・Go・Java・Rust など 8 言語と curl 向けに用意されています。
 
 - 使いどころ: Claude を組み込んだアプリやエージェントを作るとき
 - 依頼例: 「TypeScript で、Claude API を使った要約ツールを作って」
@@ -230,6 +239,7 @@ AI は学習時点の古い情報で API のコードを書いてしまうこと
 MCP（Model Context Protocol）サーバーを作るためのガイドです。
 MCP は、Claude などの AI から外部サービスを操作するための共通の仕組みです。
 Python（FastMCP）と Node / TypeScript（MCP SDK）に対応しており、調査・実装・テスト・評価の 4 段階で進めます。
+TypeScript で新しく作る場合は、MCP SDK の v2 を使うよう案内されます。
 
 - 使いどころ: 社内ツールや外部 API を Claude から使えるようにしたいとき
 - 依頼例: 「GitHub の Issue を検索できる MCP サーバーを TypeScript で作って」
@@ -395,4 +405,4 @@ https://github.com/anthropics/skills
 
 https://support.claude.com/en/articles/12512176-what-are-skills
 
-https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills
